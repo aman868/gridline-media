@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Blast - Block Puzzle | Gridline Studio</title>
+  <meta name="description" content="Play Neon Blast - Block Puzzle. Free on Google Play.">
+  <meta property="og:title" content="Neon Blast - Block Puzzle">
+  <meta property="og:description" content="Place blocks, clear lines. Free and offline.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0f19">
+  <style>
+    
+    :root {
+      --bg: #0b0f19;
+      --card-bg: rgba(22, 29, 47, 0.75);
+      --card-border: rgba(56, 189, 248, 0.2);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-cyan: #00f2fe;
+      --accent-blue: #4facfe;
+      --accent-purple: #9d4edd;
+      --glow-shadow: 0 0 25px rgba(0, 242, 254, 0.35);
+      --btn-grad: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+      --btn-hover: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 10%, rgba(0, 242, 254, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(157, 78, 221, 0.1) 0%, transparent 40%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 2.5rem 1.25rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    /* Studio Header */
+    .studio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .studio-badge .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent-cyan);
+    }
+
+    /* Game Card */
+    .hero-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    .game-icon-box {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 1.25rem;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 2px solid rgba(0, 242, 254, 0.5);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--glow-shadow);
+      overflow: hidden;
+    }
+
+    .game-icon-box svg {
+      width: 48px;
+      height: 48px;
+    }
+
+    .game-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+      background: linear-gradient(to right, #ffffff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 9999px;
+      background: rgba(0, 242, 254, 0.1);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 242, 254, 0.25);
+    }
+
+    .pill.pill-status {
+      background: rgba(157, 78, 221, 0.15);
+      color: #d8b4fe;
+      border-color: rgba(157, 78, 221, 0.3);
+    }
+
+    .game-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    /* Key features */
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+      text-align: left;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 0.55rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .feature-icon {
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+    }
+
+    /* Big Download CTA */
+    .primary-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 1.05rem 1.5rem;
+      background: var(--btn-grad);
+      color: #0b0f19;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-decoration: none;
+      border-radius: 14px;
+      transition: all 0.25s ease;
+      box-shadow: var(--glow-shadow);
+      border: none;
+      cursor: pointer;
+    }
+
+    .primary-btn:hover {
+      background: var(--btn-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px rgba(0, 242, 254, 0.55);
+    }
+
+    .primary-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: #0b0f19;
+    }
+
+    /* Secondary links */
+    .links-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .sec-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0.9rem 1.25rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
+    }
+
+    .sec-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(0, 242, 254, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .sec-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .sec-btn-arrow {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #64748b;
+    }
+
+    footer a {
+      color: #64748b;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--text-muted);
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="studio-badge">
+      <span class="status-dot"></span>
+      <span>Gridline Studio</span>
+    </div>
+
+    <div class="hero-card">
+      <div class="game-icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      </div>
+
+      <h1 class="game-title">Neon Blast - Block Puzzle</h1>
+      <div class="pill-row">
+        <span class="pill">Block Puzzle</span>
+        <span class="pill pill-status">Android</span>
+        <span class="pill">Free to Play</span>
+      </div>
+
+      <p class="game-desc">
+        Drag and place neon polyomino blocks on an 8x8 grid. Clear lines to score combos.
+      </p>
+
+      <div class="features-list">
+        <div class="feature-item"><span class="feature-icon">⚡</span><span>Full runs playable offline — no Wi-Fi required</span></div>
+<div class="feature-item"><span class="feature-icon">💣</span><span>Tactical Bomb &amp; Hint boosters for tough spots</span></div>
+<div class="feature-item"><span class="feature-icon">✨</span><span>Relaxing neon aesthetic with smooth animations</span></div>
+<div class="feature-item"><span class="feature-icon">🎯</span><span>Pure puzzle mechanics — no paywalls to play</span></div>
+      </div>
+
+      <a href="https://play.google.com/store/apps/details?id=com.gridlinestudios.neonblast&amp;referrer=utm_source%3Dbio%26utm_medium%3Dsocial%26utm_campaign%3Dneon-blast-bio" target="_blank" rel="noopener noreferrer" class="primary-btn">
+        <svg viewBox="0 0 24 24">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <span>Get on Google Play</span>
+      </a>
+    </div>
+
+    <div class="links-section">
+      <a href="https://gridlinesstudio.vercel.app/" target="_blank" rel="noopener noreferrer" class="sec-btn"><div class="sec-btn-left"><span>Studio Portfolio &amp; Services</span></div><span class="sec-btn-arrow">→</span></a>
+<a href="https://t.me/gridlinestudio" target="_blank" rel="noopener noreferrer" class="sec-btn"><div class="sec-btn-left"><span>Telegram Community</span></div><span class="sec-btn-arrow">→</span></a>
+<a href="https://bsky.app/profile/gridlinestudio.bsky.social" target="_blank" rel="noopener noreferrer" class="sec-btn"><div class="sec-btn-left"><span>Bluesky Dev Log</span></div><span class="sec-btn-arrow">→</span></a>
+    </div>
+
+    <footer>
+      <p>&copy; Gridline Studio. Built with pride for mobile puzzle fans.</p>
+    </footer>
+  </div>
+</body>
+</html>
